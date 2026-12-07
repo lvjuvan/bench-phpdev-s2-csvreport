@@ -2,3 +2,8 @@
 /.venv-agent/
 composer-audit.txt
 .phpunit.cache/
+
+# pooch / benchmark
+.venv-agent/
+composer-audit.txt
+python-audit.txt
