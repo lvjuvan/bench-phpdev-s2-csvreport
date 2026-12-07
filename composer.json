@@ -1,0 +1,10 @@
+{
+    "name": "ownit-bench/csvreport",
+    "description": "Monthly spending report from bank CSV exports.",
+    "type": "project",
+    "require": { "php": ">=8.3" },
+    "require-dev": { "phpunit/phpunit": "^11.5" },
+    "autoload": { "psr-4": { "CsvReport\\": "src/" } },
+    "autoload-dev": { "psr-4": { "CsvReport\\Tests\\": "tests/" } },
+    "bin": ["bin/csvreport"]
+}
