@@ -1,0 +1,12 @@
+{
+  "run": "phpdev-s2-csvreport-easy-nemotron-super-opencode",
+  "model": "nemotron-super",
+  "client": "opencode",
+  "started": 1796894764,
+  "ended": 1796895168,
+  "minutes": 6,
+  "interventions": "0",
+  "outcome": "done",
+  "notes": "",
+  "base": "42610b08ae5bb138f996bc881136782e898088b1"
+}
