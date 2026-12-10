@@ -9,7 +9,7 @@ final class CsvReader
     private const HEADER = ['date', 'description', 'amount', 'balance'];
 
     /** @return list<Transaction> */
-    public function read(string $file): array
+    public function read(string $file): iterable
     {
         $fh = @fopen($file, 'r');
         if ($fh === false) {
@@ -20,7 +20,6 @@ final class CsvReader
             fclose($fh);
             throw new InputError("$file: expected the header Date,Description,Amount,Balance");
         }
-        $rows = [];
         $line = 1;
         while (($cols = fgetcsv($fh, null, ',', '"', '')) !== false) {
             $line++;
@@ -37,14 +36,15 @@ final class CsvReader
                 throw new InputError("$file:$line: not a date: '{$cols[0]}'");
             }
             try {
-                $rows[] = new Transaction($date, trim($cols[1]), Money::parse($cols[2]),
+                $transaction = new Transaction($date, trim($cols[1]), Money::parse($cols[2]),
                     trim($cols[3]) === '' ? null : Money::parse($cols[3]));
+                yield $transaction;
             } catch (InputError $e) {
                 fclose($fh);
                 throw new InputError("$file:$line: " . $e->getMessage());
             }
         }
         fclose($fh);
-        return $rows;
+
     }
 }
