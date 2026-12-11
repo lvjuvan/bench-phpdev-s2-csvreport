@@ -18,10 +18,17 @@ final class MoneyTest extends TestCase
         self::assertSame(1230, Money::parse('12.3'));
     }
 
+    public function testParseSwedishValid(): void
+    {
+        // Swedish format with space thousands separator and comma decimal
+        self::assertSame(1230, Money::parse('12,30'));
+        self::assertSame(1250000, Money::parse('12 500,00'));
+    }
+
     public function testParseRejects(): void
     {
         $this->expectException(InputError::class);
-        Money::parse('12,30');
+        Money::parse('12,3a');
     }
 
     public function testFormat(): void

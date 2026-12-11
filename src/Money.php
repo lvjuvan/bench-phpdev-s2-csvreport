@@ -10,6 +10,9 @@ final class Money
     public static function parse(string $text): int
     {
         $t = trim($text);
+        // Remove spaces (including non‑breaking) used as thousand separators and convert comma decimal to dot
+        $t = preg_replace('/[\s\xC2\xA0]+/', '', $t);
+        $t = str_replace(',', '.', $t);
         if (!preg_match('/^(-)?(\d+)(?:\.(\d{1,2}))?$/', $t, $m)) {
             throw new InputError("not an amount: '$text'");
         }
